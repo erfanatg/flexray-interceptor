@@ -6,7 +6,7 @@ Reviews, measurements, fixes and new ideas are all welcome. For a larger change,
 
 - **Layout and schematic review:** [the open questions](docs/changes.md#what-a-reviewer-could-look-at)
 - **A first build** that follows the [bring-up plan](docs/bring-up.md), with measured results
-- **Firmware** that follows the [rules](docs/firmware.md#rules)
+- **Firmware** that follows the [rules](docs/firmware.md#rules). The [safety core](docs/firmware.md#safety-core) exists. Missing are a receiver for each side that works on its own, the forwarder, and a first run on a board
 - **Simulation** of the converter, the surge protection or the bus
 
 Ideas for the next revision:
@@ -28,6 +28,8 @@ You need KiCad 9 with its Python module and libraries. Routing also needs Docker
 6. Update the schematic PDF and the pictures: `python3 scripts/export_images.py --3d`. This needs `pdftoppm` (package `poppler-utils`), Pillow and the [KiCad 3D models](https://gitlab.com/kicad/libraries/kicad-packages3D). Leave out `--3d` to skip the large render.
 
 Small edits can also be made directly in KiCad's PCB editor. Copy them to `gen_pcb.py` as well, or they disappear the next time the board is generated.
+
+If you change `firmware/`, run `make -C firmware test`. A changed rule or time limit needs a test just inside and just outside of it, and the same change in [docs/firmware.md](docs/firmware.md).
 
 ## Pull requests
 

@@ -110,6 +110,12 @@ Or in a container, without installing KiCad:
 docker run --rm --user root -e PYTHONDONTWRITEBYTECODE=1 -v "$PWD":/work -w /work kicad/kicad:9.0.8 python3 scripts/check.py
 ```
 
+**Test the safety core of the firmware** (a C compiler and `make`):
+
+```bash
+make -C firmware test
+```
+
 **Change the circuit:** edit `scripts/circuit.py`, then see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Documentation
@@ -119,14 +125,14 @@ docker run --rm --user root -e PYTHONDONTWRITEBYTECODE=1 -v "$PWD":/work -w /wor
 | [Changes and review](docs/changes.md) | What changed since the first draft, and questions for reviewers |
 | [Design](docs/design.md) | Every block, the values behind it, and the choices that were made |
 | [Safety](docs/safety.md) | Fault table, known weaknesses, what must be true before use |
-| [Firmware](docs/firmware.md) | Pin map and the rules the firmware has to follow |
+| [Firmware](docs/firmware.md) | Pin map, the rules the firmware has to follow, and the [safety core](docs/firmware.md#safety-core) |
 | [Cable](docs/cable.md) | Connector pinouts and an example cable |
 | [Manufacturing](docs/manufacturing.md) | Order settings and the placement check |
 | [Bring-up](docs/bring-up.md) | Test plan for the first boards |
 
 ## Limits
 
-- No firmware is included. Existing firmware needs changes first, because it does not kick the watchdog ([details](docs/firmware.md)).
+- No complete firmware is included. [`firmware/`](firmware) has a safety core that decides when to split a link and when to let go, tested on a computer only. It does not forward anything. Existing firmware needs changes first, because it does not kick the watchdog ([details](docs/firmware.md)).
 - Converter stability, signal integrity, heat, EMC and surge energy have not been simulated or measured. The start-up and the overvoltage cut-off of the 5 V rail have only been calculated, and simulated with a simplified model that is not part of this repository.
 - Some single faults can still go unnoticed. They are listed in [Safety](docs/safety.md#known-weaknesses).
 
@@ -140,8 +146,9 @@ docker run --rm --user root -e PYTHONDONTWRITEBYTECODE=1 -v "$PWD":/work -w /wor
 
 Copyright (c) 2026 Erfan. The design starts from CzokNorris's v1 board, used with permission.
 
-- Hardware and documentation (everything outside `scripts/`): [CERN-OHL-P-2.0](LICENSE)
+- Hardware and documentation (everything outside `scripts/` and `firmware/`): [CERN-OHL-P-2.0](LICENSE)
 - Scripts (`scripts/`): [MIT](scripts/LICENSE)
+- Safety core (`firmware/`): [MIT](firmware/LICENSE). The recording in `firmware/test/data/` is by robbederks, [MIT](firmware/test/data/LICENSE)
 
 Symbols and footprints from the KiCad libraries keep [their own license](https://www.kicad.org/libraries/license/) (CC BY-SA 4.0 with an exception for use in designs).
 

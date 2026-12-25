@@ -1,6 +1,6 @@
 # Firmware
 
-No firmware is included. The board follows the pin map of [`pico-flexray`](https://github.com/dynm/pico-flexray) and its fork [`smnogar/pico-flexray`](https://github.com/smnogar/pico-flexray) (branch `fix-dropouts`), so either is a natural starting point. Neither had a license file when this was written (December 2026), so ask the authors before you redistribute modified versions.
+No complete firmware is included, only a tested [safety core](#safety-core) to build one on. The board follows the pin map of [`pico-flexray`](https://github.com/dynm/pico-flexray) and its fork [`smnogar/pico-flexray`](https://github.com/smnogar/pico-flexray) (branch `fix-dropouts`), so either is a natural starting point. Neither had a license file when this was written (December 2026), so ask the authors before you redistribute modified versions.
 
 **Unmodified firmware does not work as is.** It never kicks the watchdog, so with 12 V connected the Pico is reset about every 0.3 s. It also drives GPIO 7 as a debug output, which is an input here, and prints text on GPIO 0, which jams the CAN link. Turn that off with `pico_enable_stdio_uart(<target> 0)`.
 
@@ -55,6 +55,53 @@ PICO_FLEXRAY_DIR=/path/to/smnogar/pico-flexray python3 scripts/check.py
    `HWOK` is normally already high when the firmware starts, because the watchdog waits for its first timeout. That the upper switches obey `HWOK` is tested on the bench ([step 6](bring-up.md#6-relays-and-gates)).
 9. **Limit what is injected.** Check range, rate and freshness of every command on the board itself, steering as well as acceleration and braking.
 10. **Watch the heat.** Read the temperature sensor of the RP2350. Above a limit, do not split, and go back to bypass. The limit is not known yet: the chip is warmer than the air around it.
+
+## Safety core
+
+[`firmware/`](../firmware) holds the part of a firmware that decides when a link may be split and when to let go of it: portable C without the Pico SDK, with tests that run on a computer. **It is not a firmware.** It does not receive, forward or inject anything, and it has never run on a board.
+
+```bash
+make -C firmware test
+```
+
+Call `sc_step()` at least every 1 ms with the time, the pins and the received frames. It returns the watchdog kick, one mask with all three requests, and for each link whether it may transmit. [`example_pico.c`](../firmware/example_pico.c) shows the calls. It compiles with Pico SDK 2.2.0, and stays in bypass, because it has no receiver.
+
+| Rule | The core | Left to you |
+| --- | --- | --- |
+| 1, 2 | Kicks every 96 ms, only after both reports. Without a report for 20 ms it ends a split | The very first kick. Reports of the main loop and of core 1, also while the bus sleeps |
+| 3 | Ends a split when it is called more than 10 ms late | The internal watchdog. Feed it right after the outputs are written, and nowhere else |
+| 4 | All conditions good for 500 ms before a split, then keeps checking | Whether the car stands still. The board cannot measure it: use a checked wheel speed frame, and take a missing one as "moving" |
+| 5, 7 | Allows transmitting after the proof, 17 ms after the request | Hold `TXEN` high while it is not allowed, also after letting go: with `RELAY_1` or `RELAY_2` stuck high the transmitters stay enabled on a joined link. One receiver per side that works on its own |
+| 6 | Everything off at once: 15 ms silence, three damaged frames, or a bus that hangs low | Count each side separately, and mark what the board itself sends. Report fragments as damaged. Report each frame within 2 ms: later ones, and those that come with `events_lost`, are no sign of life, because their twin on the other side cannot be found any more |
+| 8 | At every start, before the first split | |
+| 9 | [`command_check.h`](../firmware/command_check.h): range, change per second, age, each command used once. After a refused command the next one has to start at the car's own value again | The limits. One call for each frame that could be changed |
+| 10 | Bypass above the limit, a new split 5 °C below it | The limit. As long as it is 0, the core never splits. There is no lower limit in it, but the Pico 2 W and the fuses are specified from -20 °C |
+
+**The proof (rule 7).** Two frames are the same if ID, cycle and CRC are the same. Joined means that every frame of one cycle was heard on both sides. Split means that each side heard frames, and none of them on both. One frame on both sides ends the split. A silent side proves nothing, so the board goes back to bypass.
+
+- `pico-flexray` cannot give this proof as it is: its receivers share a lock, so a frame on a joined link is recorded on one side only. The core then never splits.
+- A side that sends less often than in every third cycle cannot be watched with a limit of 15 ms.
+
+**Choices where the rules leave room:**
+
+- **"Until the power has been off"** has to survive a reset. A reset through `RUN` erases all scratch registers of the RP2350 (datasheet, table 560), so the core gives you one byte to keep in flash. Without it, every restart ends in bypass. Erasing flash takes longer than a 15 ms watchdog waits: erase at the start, before that watchdog runs, and only write a byte later.
+- **The external watchdog is tested after power-on:** the core does not kick, and the Pico has to be reset within 500 ms. This also finds an open JP1 and a bad `RUN` contact. `skip_watchdog_test` turns it off.
+- **`HWOK` lost during a split stays latched, also when the engine is started.** Wish for a split only while the engine runs. During the start test it is not latched.
+
+**Listening only:** compiled with `SC_LISTEN_ONLY` defined (`-DSC_LISTEN_ONLY=ON` for the example), the core kicks but can never request or transmit. The cap on JP2 is still needed.
+
+Results from the tests, with a simple model of the board (3 ms relay, no bit timing). **Calculated, not measured:**
+
+| Case | Result |
+| --- | --- |
+| Split of a healthy link | 14 ms without forwarding, plus the time that the nodes need |
+| Split that cannot be proven | Given up 27 ms after the request, in the first call after that |
+| Relay falls back during a split | The board disturbs the bus for up to about 4 ms |
+| Q1 or Q2 shorted | The start test opens the link for about 7 ms, then stays in bypass |
+| Hung Pico | Joined after 23 ms with the internal watchdog, 152 ms with the external one alone |
+| 10 s of traffic recorded in a 2019 Audi Q8 | No false alarm |
+
+The tests do not show what real receivers report when two transmitters fight, how real nodes react to a split, or whether the example works on a Pico. `HWOK` stuck high, and one silent sender among many on the same side, are not noticed. Any reset through `RUN` during the watchdog test counts as a pass, for example a press on a reset button.
 
 ## Flashing
 

@@ -8,6 +8,9 @@ check.log
 _autosave-*
 fp-info-cache
 
+# Tests of the safety core
+firmware/build/
+
 # Routing and local tools
 *.dsn
 *.ses

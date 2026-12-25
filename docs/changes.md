@@ -28,7 +28,7 @@ Please [open an issue](https://github.com/erfanatg/flexray-interceptor/issues/ne
 
 Known and accepted for this version, so no need to report: no extra ESD parts on the CAN lines (they only pass through, or end at a transceiver with its own protection), no common-mode chokes, the inductor saturating below the converter's current limit.
 
-## After draft 6: scripts and texts only
+## After draft 6: scripts, texts and a safety core
 
 The board, the parts and the order files are those of `v1.2-draft6`.
 
@@ -39,6 +39,7 @@ The board, the parts and the order files are those of `v1.2-draft6`.
 | The text on D23 did not say that a suppressed load dump can be enough to destroy it, also with nothing in J5 | It does now | Calculation |
 | Firmware rule 6 proved the bypass only while everything was off. A stuck request then looks healthy | Prove it again after the other link has been split | Simulation |
 | Nothing said what happens when a relay falls back during a split: the board goes on sending onto a joined bus | Known weakness 2, firmware rule 6: let go when frames arrive damaged. `fault_sim.py` counts these faults | Simulation. The effect on a bus is not tested |
+| The firmware rules existed only as text | [`firmware/`](../firmware): a [safety core](firmware.md#safety-core) that follows them. No firmware: it forwards nothing | Tests on a computer with a model of the board and a recording from a car. Never run on a board |
 
 The first point and the need for the second were found by GitHub user 2extrapickles, among others. The third was found by a reviewer of draft 6 too.
 

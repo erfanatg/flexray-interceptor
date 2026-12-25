@@ -161,6 +161,8 @@ Designed for JLCPCB's JLC04161H-7628 stackup, with 0.2 mm between F.Cu and In1.C
 
 ## What changed from v1
 
+A longer comparison, with v3 as well: [comparison.md](comparison.md).
+
 | v1 | v1.2 |
 | --- | --- |
 | One 12 V input without a fuse | Two inputs, each with fuse, clamp and diode |

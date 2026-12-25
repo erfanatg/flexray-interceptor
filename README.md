@@ -24,6 +24,8 @@ For everybody, no KiCad needed. The guide shows what to choose, what to paste an
 | **3. Compare** | Their picture with [ours](docs/images/placement_marks.png), so that every part sits the right way |
 | **4. Buy as well** | A Raspberry Pi Pico 2 WH, plugs and a supply with a current limit |
 
+**Read this first:** [v1, v1.2 and v3 compared](docs/comparison.md), and what you get into.
+
 **For tests on a bench only.** As far as we know, nobody has built this board yet, and there is no finished firmware.
 
 ## The problem
@@ -137,6 +139,7 @@ docker run --rm --user root -e PYTHONDONTWRITEBYTECODE=1 -v "$PWD":/work -w /wor
 | [Firmware](docs/firmware.md) | Pin map and the rules the firmware has to follow |
 | [Cable](docs/cable.md) | Connector pinouts and an example cable |
 | [**How to order**](docs/ordering.md) | Step by step, for everybody |
+| [Comparison](docs/comparison.md) | v1, v1.2 and v3 side by side, and what you get into |
 | [Manufacturing](docs/manufacturing.md) | Details for the order, and the side of every part |
 | [Bring-up](docs/bring-up.md) | Test plan for the first boards |
 

@@ -3,7 +3,7 @@
 A short guide for [JLCPCB](https://jlcpcb.com), who can make the board and solder the parts. You need no KiCad for this.
 
 > [!WARNING]
-> **As far as we know, nobody has built this board yet.** It may have faults that only show on a real one. There is no finished firmware for it either. Order it for tests on a bench, not for a car.
+> **As far as we know, nobody has built this board yet.** It may have faults that only show on a real one. There is no finished firmware for it either. Order it for tests on a bench, not for a car. [What you get into, and how it compares with v1 and v3](comparison.md).
 
 **Price:** 215.69 USD in the quote of 2026-12-25 for 5 boards, 2 of them with parts, before freight, tax and duty. Fees for rarer parts are almost half of it.
 

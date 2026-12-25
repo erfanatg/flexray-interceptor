@@ -11,6 +11,21 @@ A Raspberry Pi Pico 2 board that sits between two FlexRay nodes in a car, reads 
 
 **Reviewers wanted.** The current version is draft 6 (tag `v1.2-draft6`). [What changed, and what to look at](docs/changes.md). If you downloaded an earlier version, do not build it.
 
+## Order your own board
+
+### ➡️ [Step-by-step ordering guide](docs/ordering.md)
+
+For everybody, no KiCad needed. The guide shows what to choose, what to paste and what to check before you pay.
+
+| | |
+| --- | --- |
+| **1. Download** | Three files from [`hardware/fab/`](hardware/fab) |
+| **2. Upload** | To JLCPCB, who make the board and solder the parts |
+| **3. Compare** | Their picture with [ours](docs/images/placement_marks.png), so that every part sits the right way |
+| **4. Buy as well** | A Raspberry Pi Pico 2 WH, plugs and a supply with a current limit |
+
+**For tests on a bench only.** As far as we know, nobody has built this board yet, and there is no finished firmware.
+
 ## The problem
 
 Many cars use FlexRay, a 10 Mbit/s bus, for chassis and driver assistance data. Research on these systems often needs to read that traffic, and sometimes to change it. To change a frame, the bus has to be cut and a device put in between. That makes the device a single point of failure: if it crashes, loses power or hangs, the link is gone.

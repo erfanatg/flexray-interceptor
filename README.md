@@ -121,7 +121,8 @@ docker run --rm --user root -e PYTHONDONTWRITEBYTECODE=1 -v "$PWD":/work -w /wor
 | [Safety](docs/safety.md) | Fault table, known weaknesses, what must be true before use |
 | [Firmware](docs/firmware.md) | Pin map and the rules the firmware has to follow |
 | [Cable](docs/cable.md) | Connector pinouts and an example cable |
-| [Manufacturing](docs/manufacturing.md) | Order settings and the placement check |
+| [**How to order**](docs/ordering.md) | Step by step, for everybody |
+| [Manufacturing](docs/manufacturing.md) | Details for the order, and the side of every part |
 | [Bring-up](docs/bring-up.md) | Test plan for the first boards |
 
 ## Limits

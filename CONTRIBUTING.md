@@ -25,7 +25,7 @@ You need KiCad 9 with its Python module and libraries. Routing also needs Docker
 3. If the board changes: `sh scripts/route_until_ok.sh`. This **replaces** `hardware/v1.2.kicad_pcb` with a newly routed board, so edits made by hand in KiCad are lost.
 4. Run the checks: `python3 scripts/check.py`. It must report 0 failures.
 5. Update the order files: `python3 scripts/gen_fab.py`, then `python3 scripts/check.py --fab`
-6. Update the schematic PDF and the pictures: `python3 scripts/export_images.py --3d`. This needs `pdftoppm` (package `poppler-utils`), Pillow and the [KiCad 3D models](https://gitlab.com/kicad/libraries/kicad-packages3D). Leave out `--3d` to skip the large render.
+6. Update the schematic PDF and the pictures: `python3 scripts/export_images.py --3d`. This needs `pdftoppm` (package `poppler-utils`), Pillow and the [KiCad 3D models](https://gitlab.com/kicad/libraries/kicad-packages3D). Leave out `--3d` to skip the large render. If parts moved, also run `python3 scripts/placement_picture.py`.
 
 Small edits can also be made directly in KiCad's PCB editor. Copy them to `gen_pcb.py` as well, or they disappear the next time the board is generated.
 

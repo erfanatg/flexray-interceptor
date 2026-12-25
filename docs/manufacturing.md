@@ -1,5 +1,7 @@
 # Manufacturing
 
+**Want to order? Follow the short [ordering guide](ordering.md).** This page has the details behind it.
+
 The files in [`hardware/fab/`](../hardware/fab) are made for JLCPCB, but the Gerber files work anywhere. **No board has been ordered from them yet.** If you are the first, order the smallest quantity.
 
 | File | Contents |
@@ -29,12 +31,12 @@ The files in [`hardware/fab/`](../hardware/fab) are made for JLCPCB, but the Ger
 - Write in the order notes: "J5: please solder all four shell tabs." They get no solder paste, and the plug pulls on them.
 - JLCPCB's "Economic" assembly drills two or three 1.152 mm tooling holes into the board. Write in the order notes: "Tooling holes only at (10, 4), (94, 90) or (92, 97) mm from the top left corner. Not in the top right corner." Those points have only ground around them on all four layers. Choose "Confirm production file" and look for the holes. "Standard" uses edge rails instead.
 - Do not accept substitutes for U1 (LMR51635**X**F, 400 kHz) or the fuses (slow blow).
-- **Reserve U1 and U3 to U6 first.** On 2026-12-24 JLCPCB had 46 of U1 left, and DigiKey listed the TJA1082TT with a last time buy on 2026-12-26. No replacement has been tested for either.
+- **Reserve U1 and U3 to U6 first.** On 2026-12-25 JLCPCB had 36 of U1 left, of which only 6 looked free, and DigiKey listed the TJA1082TT with a last time buy on 2026-12-26. No replacement has been tested for either.
 - Test points, JP1 and mounting holes are not assembled.
 
 ## Check the placement preview
 
-JLCPCB's part library is not always oriented like KiCad's. `gen_fab.py` holds rotation corrections, but **the current version has not been checked in the preview.** Go through every row before you pay. The view is from the top, with the Pico's USB port at the top edge.
+JLCPCB's part library is not always oriented like KiCad's. `gen_fab.py` holds rotation corrections. On 2026-12-25 every row below agreed with JLCPCB's preview of the current files. Their library can change, so **go through every row again before you pay.** [This picture](images/placement_marks.png) shows the same. For D7 to D10 and D21 it marks pin 1, as JLCPCB does, and the table names pin 3. The view is from the top, with the Pico's USB port at the top edge.
 
 | Ref | Part (LCSC) | Look for | Pad is on the | Net on that pad | x, y mm |
 | --- | --- | --- | --- | --- | --- |
@@ -97,4 +99,4 @@ Also check these by eye:
 - JP2 has pin 1 at the square pad.
 - The two Pico sockets are 17.78 mm apart.
 
-`python3 scripts/placement_table.py` prints the table again after a layout change.
+`python3 scripts/placement_table.py` prints the table again after a layout change, and `python3 scripts/placement_picture.py` draws the picture.

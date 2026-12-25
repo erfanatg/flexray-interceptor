@@ -700,17 +700,17 @@ SILK = {
           "JP1 KEEP": ("JP1", "WDO RUN"), "CLOSED": ("JP1", "WDO RUN"), "OBD-C  NOT USB!": ("J5", "COMMA_12V"), "FlexRay v1.2-d6  2026-12": None, "S/N:": None,
           "RESEARCH ONLY - NOT ASIL": None, "COMMA CAN": ("JP3 JP4", "CCAN_H CCAN_L"), "J3 AUX": ("JP3 JP4", "AUX_H AUX_L")},
     "B": {"J1 LINK 1": ("J1", "CAR1_P MOD1_P"), "J3 LINK 2 + AUX": ("J3", "CAR2_P MOD2_P AUX_H"),
-          "J2 POWER A + K-CAN": ("J2", "VIN_A_RAW KCAN_H"), "J6 POWER B + IGN": ("J6", "VIN_B_RAW IGN_IN"),
+          "J2 POWER A + CAN": ("J2", "VIN_A_RAW KCAN_H"), "J6 POWER B + IGN": ("J6", "VIN_B_RAW IGN_IN"),
           **{t: ("J1", n) for t, n in (("MOD1", "MOD1_P MOD1_M"), ("CAR1", "CAR1_P CAR1_M"), ("LINK1 P", "MOD1_P CAR1_P"), ("LINK1 M", "MOD1_M CAR1_M"))},
           **{t: ("J3", n) for t, n in (("MOD2", "MOD2_P MOD2_M"), ("CAR2", "CAR2_P CAR2_M"), ("LINK2 P", "MOD2_P CAR2_P"), ("LINK2 M", "MOD2_M CAR2_M"),
                                        ("AUX  H  L", "AUX_H AUX_L"))},
-          **{t: ("J2", n) for t, n in (("KCAN H", "KCAN_H"), ("KCAN L", "KCAN_L"), ("+12V A", "VIN_A_RAW"), ("GND A", "GND"))},
+          **{t: ("J2", n) for t, n in (("CAN H", "KCAN_H"), ("CAN L", "KCAN_L"), ("+12V A", "VIN_A_RAW"), ("GND A", "GND"))},
           **{t: ("J6", n) for t, n in (("IGN", "IGN_IN"), ("+12V B", "VIN_B_RAW"), ("GND B", "GND"))}}}
 # Labels at single pins: text -> (connector, axis, pins). The text must be in line with these pins and no other (draft 4:
 # the old label on the back named the rows for the columns).
 PIN_LABELS = {"MOD1": ("J1", "x", "1 2"), "CAR1": ("J1", "x", "3 4"), "LINK1 P": ("J1", "y", "2 4"), "LINK1 M": ("J1", "y", "1 3"),
               "MOD2": ("J3", "x", "1 2 3"), "CAR2": ("J3", "x", "4 5 6"), "LINK2 P": ("J3", "y", "3 6"), "LINK2 M": ("J3", "y", "2 5"),
-              "AUX  H  L": ("J3", "y", "1 4"), "KCAN H": ("J2", "y", "4"), "KCAN L": ("J2", "y", "3"), "+12V A": ("J2", "y", "2"),
+              "AUX  H  L": ("J3", "y", "1 4"), "CAN H": ("J2", "y", "4"), "CAN L": ("J2", "y", "3"), "+12V A": ("J2", "y", "2"),
               "GND A": ("J2", "y", "1"), "IGN": ("J6", "y", "3"), "+12V B": ("J6", "y", "2"), "GND B": ("J6", "y", "1")}
 
 

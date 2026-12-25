@@ -36,9 +36,9 @@ def text(board, s, x, y, size=1.0, rot=0, layer=pcbnew.F_SilkS):
 BACK_LABELS = [  # drawn mirrored; MOD and CAR are the columns, P and M the rows
     ("MOD1", 9.5, 10.0, 1.0, 90), ("CAR1", 12.5, 10.0, 1.0, 90), ("LINK1 P", 16.8, 13.0, 1.0, 0), ("LINK1 M", 16.8, 16.0, 1.0, 0),
     ("MOD2", 9.5, 28.0, 1.0, 90), ("CAR2", 12.5, 28.0, 1.0, 90), ("LINK2 P", 16.8, 31.0, 1.0, 0), ("LINK2 M", 16.8, 34.0, 1.0, 0),
-    ("AUX  H  L", 17.6, 37.0, 1.0, 0), ("KCAN H", 14.5, 51.0, 1.0, 0), ("KCAN L", 14.5, 54.0, 1.0, 0), ("+12V A", 14.5, 57.0, 1.0, 0),
+    ("AUX  H  L", 17.6, 37.0, 1.0, 0), ("CAN H", 14.5, 51.0, 1.0, 0), ("CAN L", 14.5, 54.0, 1.0, 0), ("+12V A", 14.5, 57.0, 1.0, 0),
     ("GND A", 14.5, 60.0, 1.0, 0), ("IGN", 14.5, 76.0, 1.0, 0), ("+12V B", 14.5, 79.0, 1.0, 0), ("GND B", 14.5, 82.0, 1.0, 0),
-    ("J1 LINK 1", 13.0, 19.2, 1.0, 0), ("J3 LINK 2 + AUX", 14.0, 40.2, 1.0, 0), ("J2 POWER A + K-CAN", 16.0, 63.6, 1.0, 0),
+    ("J1 LINK 1", 13.0, 19.2, 1.0, 0), ("J3 LINK 2 + AUX", 14.0, 40.2, 1.0, 0), ("J2 POWER A + CAN", 16.0, 63.6, 1.0, 0),
     ("J6 POWER B + IGN", 16.0, 85.6, 1.0, 0),
 ]
 # On the front the footprints' own names sit off the board edge: short names right of the pads instead

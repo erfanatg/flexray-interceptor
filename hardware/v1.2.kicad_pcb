@@ -43404,7 +43404,7 @@
 			(justify mirror)
 		)
 	)
-	(gr_text "KCAN H"
+	(gr_text "CAN H"
 		(at 14.5 51 0)
 		(layer "B.SilkS")
 		(uuid "411df3ae-01ab-4fc5-9661-3750c2d757e8")
@@ -43416,7 +43416,7 @@
 			(justify mirror)
 		)
 	)
-	(gr_text "KCAN L"
+	(gr_text "CAN L"
 		(at 14.5 54 0)
 		(layer "B.SilkS")
 		(uuid "4e4db8e6-6600-4745-ae9e-9541d5d9125e")
@@ -43488,7 +43488,7 @@
 			(justify mirror)
 		)
 	)
-	(gr_text "J2 POWER A + K-CAN"
+	(gr_text "J2 POWER A + CAN"
 		(at 16 63.6 0)
 		(layer "B.SilkS")
 		(uuid "cfa1f91f-2f09-4a7b-8d2c-8e3e13adf016")

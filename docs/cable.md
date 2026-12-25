@@ -16,7 +16,7 @@ All car connectors are Molex Micro-Fit 3.0. Pin numbers are Molex circuit number
 | 5 | | | CAR2_M | |
 | 6 | | | CAR2_P | |
 
-`MOD` is the module side, `CAR` the car side, `P` FlexRay plus and `M` FlexRay minus. `KCAN` is a CAN bus that goes straight to the comma connector. `AUX` is a second one, and is not connected until JP3 and JP4 are changed ([design](design.md#comma-connector)). Leave them open if the car does not need them.
+`MOD` is the module side, `CAR` the car side, `P` FlexRay plus and `M` FlexRay minus. `KCAN` (printed as `CAN` on the board) is a CAN bus that goes straight to the comma connector. `AUX` is a second one, and is not connected until JP3 and JP4 are changed ([design](design.md#comma-connector)). Leave them open if the car does not need them.
 
 | Board | Header | Plug | Terminals |
 | --- | --- | --- | --- |

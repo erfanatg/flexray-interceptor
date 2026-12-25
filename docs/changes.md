@@ -4,7 +4,7 @@ From draft 4 on, the version is printed on the board ("v1.2-d4"). Older ones all
 
 | Tag | State |
 | --- | --- |
-| [`v1.2-draft6`](https://github.com/erfanatg/flexray-interceptor/tree/v1.2-draft6) | The current design, December 2026. Two bench boards come next. If they measure as calculated, this becomes the final v1.2. |
+| [`v1.2-draft6`](https://github.com/erfanatg/flexray-interceptor/tree/v1.2-draft6) | The current design, December 2026. Two bench boards come next. If they measure as calculated, this becomes the final v1.2. On `main`, the back says `CAN` where the tag says `KCAN`. Only that printed text differs in the board and order files. |
 | [`v1.2-draft5`](https://github.com/erfanatg/flexray-interceptor/tree/v1.2-draft5) | The same board without the CAN link: it reaches a comma device over USB only. |
 | [`v1.2-draft4`](https://github.com/erfanatg/flexray-interceptor/tree/v1.2-draft4) | Same copper. R33 and D22 are overloaded in a load dump. |
 | [`v1.2-draft2`](https://github.com/erfanatg/flexray-interceptor/tree/v1.2-draft2) | **Do not order it:** U12 and U13 are turned the wrong way in its placement file, and two vias collide with the shield slots of J5. |

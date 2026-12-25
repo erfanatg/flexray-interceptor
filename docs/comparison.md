@@ -5,7 +5,7 @@ Read this before you order a board. It says what each one can do, what is proven
 **In short**
 
 - **v1** is simple, and the only one of the three that is known to have steered a car. It has almost no protection if something fails.
-- **v1.2** (this repository) keeps the FlexRay part and the pin map of v1, and adds what v1 lacks: a watchdog, fuses, supply monitors, ESD protection and connectors that lock. **As far as we know, nobody has built one.** Everything about it is calculated or simulated.
+- **v1.2** (this repository) keeps the FlexRay part and the pin map of v1, and adds what v1 lacks: a watchdog, fuses, supply monitors and ESD protection. **As far as we know, nobody has built one.** Everything about it is calculated or simulated.
 - **v3** is the most advanced, and still in development.
 
 v1 and v3 are designs by **CzokNorris**. v1.2 starts from v1, with permission. The facts about v1 and v3 were read from their design files in December 2026, not measured. A finished board may differ, because its designer can have corrected it. **[This page can contain mistakes.](#this-page-can-be-wrong)**
@@ -16,15 +16,15 @@ v1 and v3 are designs by **CzokNorris**. v1.2 starts from v1, with permission. T
 
 | Strength | What it is designed to do for you |
 | --- | --- |
-| 🛡️ **A hang does not keep the link cut** | A separate watchdog restarts the Pico and joins the car's wires again, within about 150 ms |
-| 🔒 **The Pico cannot cut a link alone** | The watchdog and the supply monitors have to agree. Each relay has two switches on opposite sides, so one shorted transistor does not hold the link cut |
+| 🛡️ **A hang does not keep the link cut** | A separate watchdog restarts the Pico and joins the car's wires again, within about 150 ms. For that, JP1 stays closed as delivered, and the firmware may kick the watchdog only while it really works ([rule 2](firmware.md#rules)) |
+| 🔒 **The Pico's request alone is not enough** | The watchdog and the supply monitors have to be good as well. This stops a Pico that hangs, not faulty firmware that keeps kicking the watchdog. Each relay has two switches on opposite sides, so one shorted transistor does not hold the link cut |
 | 👂 **A listening mode you can touch** | Put the cap on JP2, and the hardware blocks the relays and the transmitters. The firmware should lock them as well |
 | 🔌 **Light on the car's bus** | The termination resistors are connected only while a link is split |
-| ⚡ **Made for a car's 12 V** | Two inputs, and one is enough. Each has its own fuse, surge clamp and reverse polarity protection |
+| ⚡ **Made for a car's 12 V** | Two inputs, and the board runs on one if the other fails. Each has its own fuse and surge clamp. The [firmware rules](firmware.md#rules) ask for both before a link is cut |
 | 🔧 **Easy to work on** | The Pico sits in sockets, the connectors lock, and there are 20 test points and a step-by-step [test plan](bring-up.md) |
 | 🔗 **Two ways to a comma device** | USB as on v1, and a CAN link that is ready in hardware for later software |
 | 🚗 **Not tied to one car** | Two FlexRay links and general connectors. What differs between cars is the cable and the firmware |
-| 📂 **Open, and checked by scripts** | Schematic, board, order files and more than 40 automatic checks are here, with the [known weaknesses](safety.md#known-weaknesses) written down. You may build it, change it and sell it under its [license](../LICENSE) |
+| 📂 **Open, and checked by scripts** | Schematic, board, order files and more than 40 automatic checks are here, with the [known weaknesses](safety.md#known-weaknesses) written down. You may build and change it if you follow its [license](../LICENSE) and keep the notices |
 
 **It suits you if** you want to be among the first to build and measure it, or to write firmware for it. Every measurement helps the next builder.
 
@@ -33,7 +33,7 @@ v1 and v3 are designs by **CzokNorris**. v1.2 starts from v1, with permission. T
 - **It is a prototype.** It may need rework with a soldering iron, or not work at all.
 - **There is no finished firmware.** Nothing exists yet that forwards frames on this board, with or without steering. The firmware for v1 does not work as it is: it never kicks the watchdog, so with 12 V connected the Pico is restarted about every 0.3 s. It cannot hold a link, but **it may cut one for a moment**. Run it only with the cap on JP2.
 - **It is for a bench.** It has not been tested in any car.
-- **You also need** a Raspberry Pi Pico 2 WH, a multimeter, a bench supply with a current limit and a two-channel oscilloscope for the [bring-up plan](bring-up.md). For tests of FlexRay you need something that sends it, and for a car a cable.
+- **You also need** a Raspberry Pi Pico 2 WH, a jumper cap for JP2, plugs for the 12 V inputs, a multimeter, a bench supply with a current limit and a two-channel oscilloscope for the [bring-up plan](bring-up.md). For tests of FlexRay you need something that sends it, and for a car a cable.
 - **J5 looks like USB-C but carries 12 V.** Never plug a computer or a charger into it. v1 and v3 have the same kind of port.
 
 ## The basics
@@ -57,8 +57,8 @@ Two links at once on a single Pico have not been proven by us, on v1 or on v1.2.
 | | v1 | v1.2 | v3 |
 | --- | --- | --- | --- |
 | Board loses power | Relays join the wires, the car's link is whole | Same | Same |
-| Processor hangs | **Nothing outside the Pico helps.** A link can stay cut | ✅ **A separate watchdog restarts the Pico and lets go of the relays,** after up to about 150 ms. It works with USB connected too | A separate processor can let go of the relays, but **not while a USB cable is connected** |
-| What it takes to cut a link | One signal from the Pico | ✅ **Three have to agree:** the Pico, the watchdog and the supply monitors | The main processor, with relay power allowed by the watchdog processor or fed from USB |
+| Processor hangs | **Nothing outside the Pico helps.** A link can stay cut | ✅ **A separate watchdog restarts the Pico and lets go of the relays,** after up to about 150 ms, under the conditions above. It works with USB connected too | A separate processor can let go of the relays, but **not while a USB cable is connected** |
+| What it takes to cut a link | One signal from the Pico | ✅ **Three have to agree:** the Pico, the watchdog and the supply monitors. The watchdog agrees from power-up until its first timeout, and as long as the Pico kicks it | The main processor, with relay power allowed by the watchdog processor or fed from USB |
 | Transmitters | Controlled by the Pico alone | ✅ **Blocked by hardware** until watchdog and supplies are good | Controlled by the processor of each pair |
 | Listen without being able to send | Only by firmware | ✅ **A cap on the board** (JP2), together with firmware that also locks the transmitters | Only by firmware |
 | Extra load on the car's link in bypass | Yes, two 100 ohm resistors per link | ✅ **No resistors.** Transceivers and ESD diodes stay connected | Two 100 ohm resistors on the link FR3/FR4. None on FR1/FR2, whose transceivers are the unconnected ones |
@@ -70,10 +70,10 @@ v1.2 has [known weaknesses](safety.md#known-weaknesses) too. The most important:
 
 | | v1 | v1.2 | v3 |
 | --- | --- | --- | --- |
-| 12 V inputs | 1 | ✅ **2, and one is enough to run** | 2, the board text says that both are needed |
+| 12 V inputs | 1 | ✅ **2, and the board runs on one.** The firmware rules ask for both before a link is cut | 2, the board text says that both are needed |
 | Fuse | **None** | ✅ **3 A per input, and 2 A to the comma port** | 2 A per input |
-| Protection against voltage peaks | A 15 V zener, close to the charging voltage of a car | ✅ **Input clamps that stay silent at 35 V** and take shorter, higher peaks. The clamp of the comma port can be destroyed by a long 35 V pulse | Clamps at the inputs. Two more diodes (D37, D409) can start to conduct at the charging voltage, which its designer knows |
-| 5 V supply | Linear regulator, which turns the surplus into heat | ✅ **Switching converter,** should stay cooler. Switched off if it loses control of its voltage, but not if its switch shorts | Two switching converters |
+| Protection against voltage peaks | A 15 V zener, close to the charging voltage of a car | ✅ **Input clamps that stay silent at 35 V** and take short peaks above that. A load dump that the car does not limit (79 to 101 V) destroys them. The clamp of the comma port can already be destroyed by a long 35 V pulse | Clamps at the inputs. Two more diodes (D37, D409) can start to conduct at the charging voltage, which its designer knows |
+| 5 V supply | Linear regulator, which turns the surplus into heat | ✅ **Switching converter,** should stay cooler. Switched off if it loses control of its voltage, after a short peak of up to about 6 V (calculated), which is more than the parts are rated for. Not switched off if its own switch shorts | Two switching converters |
 | ESD protection on FlexRay | None on the board | ✅ **Yes, on every pair** | Yes |
 
 ## Use
@@ -81,10 +81,10 @@ v1.2 has [known weaknesses](safety.md#known-weaknesses) too. The most important:
 | | v1 | v1.2 | v3 |
 | --- | --- | --- | --- |
 | Link to a comma device | FlexRay data over the Pico's USB. Car CAN and 12 V over the OBD-C port | ✅ Same, **with a fuse** for the 12 V. FlexRay data over CAN is prepared, its software is not written | CAN over the OBD-C port |
-| Connectors | Small HY 2.0 mm (Grove style) | ✅ **Molex Micro-Fit, with lock** | JST PA, with lock |
+| Connectors | Small HY 2.0 mm (Grove style) | Molex Micro-Fit, larger, with lock | JST PA, with lock |
 | Display | One OLED | None, only LEDs | Several OLEDs |
 | Test points | Not compared | **20, with a [test plan](bring-up.md)** | Not compared |
-| CAN | One controller on the board, others pass through | One bus passes through, a second one behind solder jumpers | Three controllers on the board |
+| CAN | **More than v1.2:** one controller on the board, four buses to the OBD-C port, and a relay with which the comma can cut one of them | One bus passes through, a second one behind solder jumpers. No relay for CAN | Three controllers on the board |
 
 Newer openpilot versions no longer support this kind of USB link, so v1 and v1.2 need an older version or a fork that still has it.
 

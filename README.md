@@ -11,6 +11,12 @@ A Raspberry Pi Pico 2 board that sits between two FlexRay nodes in a car, reads 
 
 **Reviewers wanted.** The current version is draft 6 (tag `v1.2-draft6`). [What changed, and what to look at](docs/changes.md). If you downloaded an earlier version, do not build it.
 
+## Which board is right for you?
+
+### ➡️ [v1, v1.2 and v3 compared](docs/comparison.md)
+
+What each board can do, why v1.2 exists, and what you get into if you order one. **Read it before you order.**
+
 ## Order your own board
 
 ### ➡️ [Step-by-step ordering guide](docs/ordering.md)
@@ -23,8 +29,6 @@ For everybody, no KiCad needed. The guide shows what to choose, what to paste an
 | **2. Upload** | To JLCPCB, who make the board and solder the parts |
 | **3. Compare** | Their picture with [ours](docs/images/placement_marks.png), so that every part sits the right way |
 | **4. Buy as well** | A Raspberry Pi Pico 2 WH, plugs and a supply with a current limit |
-
-**Read this first:** [v1, v1.2 and v3 compared](docs/comparison.md), and what you get into.
 
 **For tests on a bench only.** As far as we know, nobody has built this board yet, and there is no finished firmware.
 
